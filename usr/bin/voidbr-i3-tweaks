@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+#   voidbr-i3-tweaks
+#   Created: ter 15 dez 2026 20:43:51 -04
+#   Altered: ter 15 dez 2026 20:43:51 -04
+#
+#   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#   Copyright (c) 2026, VoidLinuxBR Team
+#   Assembled By Vilmar Catafesta for the VoidBR project.
+#   All rights reserved.
+#
+#   - v1.0 (2026-12-15): Versão inicial — GTK4 + PyGObject, no padrão dos outros
+#     voidbr-*-tweaks, com a base comum dos sabores X11 (voidbr-utils:
+#     /usr/lib/voidbr/voidbr_x11_tweaks.py). Abas Aparência, Janelas (cor de
+#     destaque, borda, espaço entre janelas, foco), Barra (i3bar), Papel de
+#     parede, Teclado/mouse/touchpad (com a lista de atalhos do config),
+#     Idioma e região e Tela de login; botões 👤 Usuário, 🗂️ Perfis,
+#     🔵 Padrão i3, ↩️ Padrão VoidBR e ✅ Aplicar. Textos traduzidos (gettext,
+#     domínio voidbr-i3-tweaks).
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in the
+#      documentation and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#   IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#   OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#   INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+##############################################################################
+"""
+VoidBR i3 Tweaks - ajustes do i3 do VoidBR sem abrir arquivo de configuração.
+
+Requer: PyGObject (GTK4) e o voidbr-utils (base comum dos Tweaks X11).
+
+O que o app altera (sempre no usuário atual):
+    ~/.config/i3/voidbr-tweaks.conf   borda, espaço entre janelas, foco e cor de
+                                      destaque (incluído no fim do config)
+    ~/.config/i3/config               posição da i3bar e esconder; a linha
+                                      "include" e o voidbr-x11-apply, se faltarem
+    aparência, papel de parede, teclado, mouse e touchpad: ver voidbr_x11_tweaks
+O i3 cria as áreas de trabalho sozinho (por isso não há a aba delas).
+"""
+
+import os
+import re
+import sys
+
+import gettext
+
+sys.path.insert(0, "/usr/lib/voidbr")
+import voidbr_x11_tweaks as x11  # noqa: E402
+
+gettext.bindtextdomain("voidbr-i3-tweaks", "/usr/share/locale")
+_ = gettext.translation("voidbr-i3-tweaks", "/usr/share/locale", fallback=True).gettext
+
+VERSAO = "1.0"
+PASTA = os.path.join(x11.CONFIG, "i3")
+CONFIG_I3 = os.path.join(PASTA, "config")
+TWEAKS = os.path.join(PASTA, "voidbr-tweaks.conf")
+INCLUDE = "include ~/.config/i3/voidbr-tweaks.conf"
+FABRICA = "/etc/i3/config"
+
+ACOES = {
+    "kill": _("Fechar a janela"), "fullscreen toggle": _("Tela cheia"),
+    "floating toggle": _("Janela flutuante / encaixada"), "reload": _("Recarregar o config"),
+    "restart": _("Reiniciar o i3"), "split h": _("Dividir na horizontal"),
+    "split v": _("Dividir na vertical"), "layout stacking": _("Layout em pilha"),
+    "layout tabbed": _("Layout em abas"), "layout toggle split": _("Alternar a divisão"),
+    "focus left": _("Foco à esquerda"), "focus right": _("Foco à direita"),
+    "focus up": _("Foco acima"), "focus down": _("Foco abaixo"),
+    "move left": _("Mover à esquerda"), "move right": _("Mover à direita"),
+    "move up": _("Mover para cima"), "move down": _("Mover para baixo"),
+    'mode "resize"': _("Modo de redimensionar"), "focus parent": _("Focar o contêiner pai"),
+    "focus mode_toggle": _("Alternar foco: flutuantes / encaixadas"),
+}
+
+
+def _bloco_bar(txt):
+    """(início, fim) do conteúdo do primeiro bloco bar { ... } (chaves aninhadas)."""
+    m = re.search(r"^[ \t]*bar\s*\{", txt, flags=re.M)
+    if not m:
+        return None
+    nivel, i = 1, m.end()
+    while i < len(txt) and nivel:
+        if txt[i] == "{":
+            nivel += 1
+        elif txt[i] == "}":
+            nivel -= 1
+        i += 1
+    return (m.end(), i - 1) if nivel == 0 else None
+
+
+class I3(x11.Sabor):
+    nome = "i3"
+    chave = "i3"
+    versao = VERSAO
+    app_id = "org.voidbr.I3Tweaks"
+    subtitulo = _("Aparência, janelas, barra, papel de parede, teclado e mouse")
+    campos = {"gtk_tema", "icones", "cursor", "cursor_tamanho", "fonte",
+              "destaque", "borda", "espaco", "foco",
+              "barra_posicao", "barra_esconder",
+              "papel", "papel_modo", "papel_trocar",
+              "repeticao_atraso", "repeticao_taxa",
+              "toque", "rolagem_natural", "velocidade"}
+    destaques = [("556b2f", _("Verde-musgo (VoidBR i3)"))] + x11.DESTAQUES
+    PADRAO = {
+        "gtk_tema": "Tokyonight-Dark-Theme", "icones": "Tokyonight-Dark-Icons",
+        "cursor": "Nordic-cursors", "cursor_tamanho": 24, "fonte": "Sans 10",
+        "destaque": "556b2f", "borda": 2, "espaco": 8, "foco": "mouse",
+        "barra_posicao": "top", "barra_esconder": False,
+        "papel": "/usr/share/backgrounds/voidbr/Copilot_20260303_024127.avif",
+        "papel_modo": "stretch", "papel_trocar": False,
+        "repeticao_atraso": 500, "repeticao_taxa": 30,
+        "toque": True, "rolagem_natural": False, "velocidade": 0,
+    }
+    arquivos_skel = [".config/i3", ".config/voidbr/x11-tweaks.conf"] + x11.ARQ_GTK
+    editar = [(_("📝 Editar o config do i3"), CONFIG_I3)]
+    tooltip_sabor = _("Volta ao i3 original: o config de fábrica do pacote i3, sem nada do VoidBR.")
+    tooltip_voidbr = _("Volta ao visual VoidBR completo: tema verde-musgo, i3bar, atalhos e "
+                       "papel de parede.")
+    dica_padrao_sabor = _("O config vira o de fábrica do pacote i3 (/etc/i3/config): Alt como "
+                          "tecla principal, i3bar simples, sem papel de parede do VoidBR. Vale "
+                          "na hora (o i3 recarrega). Para voltar, use o botão Padrão VoidBR ou "
+                          "rode voidbr-i3-tweaks --padrao-voidbr no terminal. Os arquivos atuais "
+                          "ficam guardados em ~/.voidbr-skel-backup-<data>.")
+    nota_barra = _("A barra do i3 (i3bar) tem altura fixa pela fonte. Esconder sozinha: aparece "
+                   "ao segurar a tecla Super.")
+    nota_janelas = _("A borda e o espaço valem para as janelas novas; as abertas mudam ao "
+                     "reiniciar o i3 (Super+Shift+R).")
+
+    def rodando(self):
+        return x11.tem_x() and x11.rodando("i3")
+
+    # ----- janelas (voidbr-tweaks.conf, incluído no fim do config) -----
+    def ler_janelas(self, v):
+        txt = (x11.ler(CONFIG_I3) or "") + "\n" + (x11.ler(TWEAKS) or "")
+        for linha in txt.splitlines():
+            linha = linha.strip()
+            m = re.match(r"default_border\s+pixel\s+(\d+)", linha)
+            if m:
+                v["borda"] = int(m.group(1))
+            m = re.match(r"gaps\s+inner\s+(\d+)", linha)
+            if m:
+                v["espaco"] = int(m.group(1))
+            m = re.match(r"focus_follows_mouse\s+(\w+)", linha)
+            if m:
+                v["foco"] = "clique" if m.group(1) == "no" else "mouse"
+            m = re.match(r"client\.focused\s+((?:#[0-9a-fA-F]{6}\s*)+)", linha)
+            if m:
+                # com borda de pixel, a cor que aparece é a última (child_border)
+                v["destaque"] = m.group(1).split()[-1][1:].lower()
+
+    def gravar_janelas(self, v):
+        cor = f"#{v['destaque']}"
+        x11.gravar(TWEAKS, (
+            "# Gerado pelo VoidBR i3 Tweaks (incluído no fim do ~/.config/i3/config)\n"
+            "# Para voltar ao padrão: VoidBR i3 Tweaks -> Padrão VoidBR\n"
+            f"default_border pixel {int(v['borda'])}\n"
+            f"default_floating_border pixel {int(v['borda'])}\n"
+            f"gaps inner {int(v['espaco'])}\n"
+            f"focus_follows_mouse {'no' if v['foco'] == 'clique' else 'yes'}\n"
+            f"client.focused {cor} {cor} #FFFFFF {cor} {cor}\n"))
+        self._garantir_config()
+
+    # ----- barra (bloco bar do config) -----
+    def ler_barra(self, v):
+        txt = x11.ler(CONFIG_I3) or ""
+        b = _bloco_bar(txt)
+        if not b:
+            return
+        bloco = txt[b[0]:b[1]]
+        m = re.search(r"^[ \t]*position\s+(\w+)", bloco, flags=re.M)
+        if m:
+            v["barra_posicao"] = "bottom" if m.group(1) == "bottom" else "top"
+        m = re.search(r"^[ \t]*mode\s+(\w+)", bloco, flags=re.M)
+        v["barra_esconder"] = bool(m and m.group(1) in ("hide", "invisible"))
+
+    def gravar_barra(self, v):
+        txt = x11.ler(CONFIG_I3)
+        b = _bloco_bar(txt or "")
+        if not b:
+            raise RuntimeError(_("o bloco bar { } não está no %s.") % CONFIG_I3)
+        bloco = txt[b[0]:b[1]]
+        recuo = (re.search(r"^(\s+)\S", bloco, flags=re.M) or [None, "        "])[1]
+        for chave, valor in (("position", v["barra_posicao"]),
+                             ("mode", "hide" if v["barra_esconder"] else "dock")):
+            if re.search(rf"^[ \t]*{chave}\s+\S+", bloco, flags=re.M):
+                bloco = re.sub(rf"^(\s*){chave}\s+\S+", rf"\g<1>{chave} {valor}", bloco, count=1,
+                               flags=re.M)
+            else:
+                bloco = f"\n{recuo}{chave} {valor}" + bloco
+        x11.gravar(CONFIG_I3, txt[:b[0]] + bloco + txt[b[1]:])
+
+    # ----- papel de parede e teclado -----
+    def _garantir_config(self):
+        """O config precisa do include e do voidbr-x11-apply (configs antigos não têm)."""
+        txt = x11.ler(CONFIG_I3)
+        if txt is None:
+            raise RuntimeError(_("%s não existe (use o Padrão VoidBR).") % CONFIG_I3)
+        novo = txt
+        if "voidbr-x11-apply" not in novo:
+            # o papel de parede antigo (feh/nitrogen) dá lugar ao apply
+            novo = re.sub(r"^[ \t]*exec(_always)?\s+(--no-startup-id\s+)?(feh|nitrogen)\b.*\n?", "",
+                          novo, flags=re.M)
+            novo = novo.rstrip("\n") + "\n\n# VoidBR: papel de parede e teclado do Tweaks\n" \
+                "exec --no-startup-id voidbr-x11-apply\n"
+        if INCLUDE not in novo:
+            novo = novo.rstrip("\n") + f"\n\n# VoidBR i3 Tweaks (vale por cima do que está acima)\n{INCLUDE}\n"
+        if novo != txt:
+            x11.gravar(CONFIG_I3, novo)
+
+    def gravar_papel(self, v):
+        self._garantir_config()
+        x11.papel_gravar(v)
+
+    def gravar_teclado(self, v):
+        self._garantir_config()
+        x11.teclado_gravar(v)
+
+    def recarregar(self, grupos):
+        if grupos & {"janelas", "barra"}:
+            x11.rodar(["i3-msg", "-q", "reload"])
+
+    def atalhos(self):
+        txt = x11.ler(CONFIG_I3) or ""
+        var = dict(re.findall(r"^[ \t]*set\s+(\$\w+)\s+(\S+)", txt, flags=re.M))
+        lista = []
+        for m in re.finditer(r"^[ \t]*bindsym\s+(?:--\S+\s+)*(\S+)\s+(.+)$", txt, flags=re.M):
+            teclas, acao = m.group(1), m.group(2).strip()
+            for nome, valor in var.items():
+                teclas = teclas.replace(nome, valor)
+            teclas = teclas.replace("Mod4", "Super").replace("Mod1", "Alt")
+            acao = re.sub(r"^exec\s+(--no-startup-id\s+)?", "", acao).strip('"')
+            lista.append((teclas, ACOES.get(acao, acao)))
+        return lista
+
+    def padrao_sabor(self):
+        if not os.path.isfile(FABRICA):
+            raise RuntimeError(_("%s não encontrado (pacote i3).") % FABRICA)
+        os.makedirs(PASTA, exist_ok=True)
+        txt = x11.ler(FABRICA) or ""
+        # o teclado continua o do sistema (/etc/rc.conf), igual ao do terminal e do login
+        txt += ("\n# Teclado do sistema (/etc/rc.conf)\n"
+                "exec --no-startup-id voidbr-session-keyboard -q x11\n")
+        x11.gravar(CONFIG_I3, txt)
+        if os.path.isfile(TWEAKS):
+            os.remove(TWEAKS)
+        if self.rodando():
+            x11.rodar(["i3-msg", "-q", "reload"])
+            return True
+        return False
+
+    def pos_padrao_voidbr(self):
+        return False
+
+
+if __name__ == "__main__":
+    sys.exit(x11.main(I3()))

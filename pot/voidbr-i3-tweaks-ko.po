@@ -1,0 +1,146 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-i3-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-i3-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Fechar a janela"
+msgstr "창 닫기"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Tela cheia"
+msgstr "전체 화면"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Janela flutuante / encaixada"
+msgstr "창 띄우기 / 타일"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Recarregar o config"
+msgstr "설정 다시 불러오기"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Reiniciar o i3"
+msgstr "i3 다시 시작"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Dividir na horizontal"
+msgstr "가로로 분할"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Dividir na vertical"
+msgstr "세로로 분할"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Layout em pilha"
+msgstr "쌓기 배치"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Layout em abas"
+msgstr "탭 레이아웃"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Alternar a divisão"
+msgstr "분할 전환"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à esquerda"
+msgstr "왼쪽으로 포커스"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à direita"
+msgstr "오른쪽으로 포커스"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco acima"
+msgstr "위로 포커스"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco abaixo"
+msgstr "아래로 포커스"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à esquerda"
+msgstr "왼쪽으로 이동"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à direita"
+msgstr "오른쪽으로 이동"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para cima"
+msgstr "위로 이동"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para baixo"
+msgstr "아래로 이동"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Modo de redimensionar"
+msgstr "크기 조정 모드"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Focar o contêiner pai"
+msgstr "상위 컨테이너에 포커스"
+
+#: usr/bin/voidbr-i3-tweaks:86
+msgid "Alternar foco: flutuantes / encaixadas"
+msgstr "포커스 전환: 떠 있는 창 / 타일 창"
+
+#: usr/bin/voidbr-i3-tweaks:110
+msgid "Aparência, janelas, barra, papel de parede, teclado e mouse"
+msgstr "모양, 창, 바, 배경 화면, 키보드와 마우스"
+
+#: usr/bin/voidbr-i3-tweaks:117
+msgid "Verde-musgo (VoidBR i3)"
+msgstr "이끼색 (VoidBR i3)"
+
+#: usr/bin/voidbr-i3-tweaks:129
+msgid "📝 Editar o config do i3"
+msgstr "📝 i3 설정 편집"
+
+#: usr/bin/voidbr-i3-tweaks:130
+msgid "Volta ao i3 original: o config de fábrica do pacote i3, sem nada do VoidBR."
+msgstr "원래 i3로: i3 패키지의 출고 설정, VoidBR 없음."
+
+#: usr/bin/voidbr-i3-tweaks:131
+msgid "Volta ao visual VoidBR completo: tema verde-musgo, i3bar, atalhos e papel de parede."
+msgstr "VoidBR 전체 모양으로: 이끼색 테마, i3bar, 단축키, 배경 화면."
+
+#: usr/bin/voidbr-i3-tweaks:133
+msgid "O config vira o de fábrica do pacote i3 (/etc/i3/config): Alt como tecla principal, i3bar simples, sem papel de parede do VoidBR. Vale na hora (o i3 recarrega). Para voltar, use o botão Padrão VoidBR ou rode voidbr-i3-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "설정이 i3 패키지의 출고 설정(/etc/i3/config)으로 바뀝니다: 주 키는 Alt, 단순한 i3bar, VoidBR 배경 화면 없음. 바로 적용됩니다 (i3가 다시 불러옴). 되돌리려면 VoidBR 기본값 버튼을 쓰거나 터미널에서 voidbr-i3-tweaks --padrao-voidbr를 실행하세요. 현재 파일은 ~/.voidbr-skel-backup-<날짜>에 보관됩니다."
+
+#: usr/bin/voidbr-i3-tweaks:138
+msgid "A barra do i3 (i3bar) tem altura fixa pela fonte. Esconder sozinha: aparece ao segurar a tecla Super."
+msgstr "i3 바(i3bar)의 높이는 글꼴로 정해집니다. 자동 숨기기: Super 키를 누르고 있으면 나타납니다."
+
+#: usr/bin/voidbr-i3-tweaks:140
+msgid "A borda e o espaço valem para as janelas novas; as abertas mudam ao reiniciar o i3 (Super+Shift+R)."
+msgstr "테두리와 간격은 새 창에 적용됩니다. 열린 창은 i3를 다시 시작하면(Super+Shift+R) 바뀝니다."
+
+#: usr/bin/voidbr-i3-tweaks:194
+#, python-format
+msgid "o bloco bar { } não está no %s."
+msgstr "%s에 bar { } 블록이 없습니다."
+
+#: usr/bin/voidbr-i3-tweaks:211
+#, python-format
+msgid "%s não existe (use o Padrão VoidBR)."
+msgstr "%s이(가) 없습니다 (VoidBR 기본값을 사용하세요)."
+
+#: usr/bin/voidbr-i3-tweaks:251
+#, python-format
+msgid "%s não encontrado (pacote i3)."
+msgstr "%s을(를) 찾을 수 없음 (i3 패키지)."

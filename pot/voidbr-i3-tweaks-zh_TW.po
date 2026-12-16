@@ -1,0 +1,146 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-i3-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-i3-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Fechar a janela"
+msgstr "關閉視窗"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Tela cheia"
+msgstr "全螢幕"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Janela flutuante / encaixada"
+msgstr "視窗浮動 / 並排"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Recarregar o config"
+msgstr "重新載入設定"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Reiniciar o i3"
+msgstr "重新啟動 i3"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Dividir na horizontal"
+msgstr "水平分割"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Dividir na vertical"
+msgstr "垂直分割"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Layout em pilha"
+msgstr "堆疊版面"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Layout em abas"
+msgstr "分頁版面"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Alternar a divisão"
+msgstr "切換分割方式"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à esquerda"
+msgstr "焦點向左"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à direita"
+msgstr "焦點向右"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco acima"
+msgstr "焦點向上"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco abaixo"
+msgstr "焦點向下"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à esquerda"
+msgstr "向左移動"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à direita"
+msgstr "向右移動"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para cima"
+msgstr "向上移動"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para baixo"
+msgstr "向下移動"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Modo de redimensionar"
+msgstr "調整大小模式"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Focar o contêiner pai"
+msgstr "聚焦上層容器"
+
+#: usr/bin/voidbr-i3-tweaks:86
+msgid "Alternar foco: flutuantes / encaixadas"
+msgstr "切換焦點：浮動 / 平鋪"
+
+#: usr/bin/voidbr-i3-tweaks:110
+msgid "Aparência, janelas, barra, papel de parede, teclado e mouse"
+msgstr "外觀、視窗、列、桌布、鍵盤和滑鼠"
+
+#: usr/bin/voidbr-i3-tweaks:117
+msgid "Verde-musgo (VoidBR i3)"
+msgstr "苔綠（VoidBR i3）"
+
+#: usr/bin/voidbr-i3-tweaks:129
+msgid "📝 Editar o config do i3"
+msgstr "📝 編輯 i3 設定"
+
+#: usr/bin/voidbr-i3-tweaks:130
+msgid "Volta ao i3 original: o config de fábrica do pacote i3, sem nada do VoidBR."
+msgstr "還原為原版 i3：i3 套件的原廠設定，不含 VoidBR 內容。"
+
+#: usr/bin/voidbr-i3-tweaks:131
+msgid "Volta ao visual VoidBR completo: tema verde-musgo, i3bar, atalhos e papel de parede."
+msgstr "還原完整的 VoidBR 外觀：苔綠主題、i3bar、快速鍵和桌布。"
+
+#: usr/bin/voidbr-i3-tweaks:133
+msgid "O config vira o de fábrica do pacote i3 (/etc/i3/config): Alt como tecla principal, i3bar simples, sem papel de parede do VoidBR. Vale na hora (o i3 recarrega). Para voltar, use o botão Padrão VoidBR ou rode voidbr-i3-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "設定換成 i3 套件的原廠設定（/etc/i3/config）：Alt 作為主鍵、簡單的 i3bar、沒有 VoidBR 桌布。立即生效（i3 重新載入）。要還原，請使用 VoidBR 預設按鈕，或在終端機執行 voidbr-i3-tweaks --padrao-voidbr。目前的檔案保存在 ~/.voidbr-skel-backup-<日期>。"
+
+#: usr/bin/voidbr-i3-tweaks:138
+msgid "A barra do i3 (i3bar) tem altura fixa pela fonte. Esconder sozinha: aparece ao segurar a tecla Super."
+msgstr "i3 的列（i3bar）高度由字型決定。自動隱藏：按住 Super 鍵時顯示。"
+
+#: usr/bin/voidbr-i3-tweaks:140
+msgid "A borda e o espaço valem para as janelas novas; as abertas mudam ao reiniciar o i3 (Super+Shift+R)."
+msgstr "邊框和間距用於新視窗；已開啟的視窗在重新啟動 i3（Super+Shift+R）後改變。"
+
+#: usr/bin/voidbr-i3-tweaks:194
+#, python-format
+msgid "o bloco bar { } não está no %s."
+msgstr "%s 中沒有 bar { } 區塊。"
+
+#: usr/bin/voidbr-i3-tweaks:211
+#, python-format
+msgid "%s não existe (use o Padrão VoidBR)."
+msgstr "%s 不存在（請使用 VoidBR 預設）。"
+
+#: usr/bin/voidbr-i3-tweaks:251
+#, python-format
+msgid "%s não encontrado (pacote i3)."
+msgstr "找不到 %s（i3 套件）。"

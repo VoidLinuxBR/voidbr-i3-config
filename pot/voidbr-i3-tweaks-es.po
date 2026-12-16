@@ -1,0 +1,146 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-i3-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-i3-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: es <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Fechar a janela"
+msgstr "Cerrar la ventana"
+
+#: usr/bin/voidbr-i3-tweaks:76
+msgid "Tela cheia"
+msgstr "Pantalla completa"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Janela flutuante / encaixada"
+msgstr "Ventana flotante / encajada"
+
+#: usr/bin/voidbr-i3-tweaks:77
+msgid "Recarregar o config"
+msgstr "Recargar la configuración"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Reiniciar o i3"
+msgstr "Reiniciar i3"
+
+#: usr/bin/voidbr-i3-tweaks:78
+msgid "Dividir na horizontal"
+msgstr "Dividir en horizontal"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Dividir na vertical"
+msgstr "Dividir en vertical"
+
+#: usr/bin/voidbr-i3-tweaks:79
+msgid "Layout em pilha"
+msgstr "Diseño en pila"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Layout em abas"
+msgstr "Diseño en pestañas"
+
+#: usr/bin/voidbr-i3-tweaks:80
+msgid "Alternar a divisão"
+msgstr "Alternar la división"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à esquerda"
+msgstr "Foco a la izquierda"
+
+#: usr/bin/voidbr-i3-tweaks:81
+msgid "Foco à direita"
+msgstr "Foco a la derecha"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco acima"
+msgstr "Foco arriba"
+
+#: usr/bin/voidbr-i3-tweaks:82
+msgid "Foco abaixo"
+msgstr "Foco abajo"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à esquerda"
+msgstr "Mover a la izquierda"
+
+#: usr/bin/voidbr-i3-tweaks:83
+msgid "Mover à direita"
+msgstr "Mover a la derecha"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para cima"
+msgstr "Mover arriba"
+
+#: usr/bin/voidbr-i3-tweaks:84
+msgid "Mover para baixo"
+msgstr "Mover abajo"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Modo de redimensionar"
+msgstr "Modo de redimensionar"
+
+#: usr/bin/voidbr-i3-tweaks:85
+msgid "Focar o contêiner pai"
+msgstr "Enfocar el contenedor padre"
+
+#: usr/bin/voidbr-i3-tweaks:86
+msgid "Alternar foco: flutuantes / encaixadas"
+msgstr "Alternar foco: flotantes / encajadas"
+
+#: usr/bin/voidbr-i3-tweaks:110
+msgid "Aparência, janelas, barra, papel de parede, teclado e mouse"
+msgstr "Apariencia, ventanas, barra, fondo de pantalla, teclado y ratón"
+
+#: usr/bin/voidbr-i3-tweaks:117
+msgid "Verde-musgo (VoidBR i3)"
+msgstr "Verde musgo (VoidBR i3)"
+
+#: usr/bin/voidbr-i3-tweaks:129
+msgid "📝 Editar o config do i3"
+msgstr "📝 Editar la configuración de i3"
+
+#: usr/bin/voidbr-i3-tweaks:130
+msgid "Volta ao i3 original: o config de fábrica do pacote i3, sem nada do VoidBR."
+msgstr "Vuelve al i3 original: la configuración de fábrica del paquete i3, sin nada de VoidBR."
+
+#: usr/bin/voidbr-i3-tweaks:131
+msgid "Volta ao visual VoidBR completo: tema verde-musgo, i3bar, atalhos e papel de parede."
+msgstr "Vuelve al aspecto completo de VoidBR: tema verde musgo, i3bar, atajos y fondo."
+
+#: usr/bin/voidbr-i3-tweaks:133
+msgid "O config vira o de fábrica do pacote i3 (/etc/i3/config): Alt como tecla principal, i3bar simples, sem papel de parede do VoidBR. Vale na hora (o i3 recarrega). Para voltar, use o botão Padrão VoidBR ou rode voidbr-i3-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "La configuración pasa a ser la de fábrica del paquete i3 (/etc/i3/config): Alt como tecla principal, i3bar simple, sin fondo de VoidBR. Vale al instante (i3 se recarga). Para volver, use el botón Predeterminado de VoidBR o ejecute voidbr-i3-tweaks --padrao-voidbr en la terminal. Los archivos actuales se guardan en ~/.voidbr-skel-backup-<fecha>."
+
+#: usr/bin/voidbr-i3-tweaks:138
+msgid "A barra do i3 (i3bar) tem altura fixa pela fonte. Esconder sozinha: aparece ao segurar a tecla Super."
+msgstr "La barra de i3 (i3bar) tiene la altura fijada por la fuente. Ocultar sola: aparece al mantener pulsada la tecla Super."
+
+#: usr/bin/voidbr-i3-tweaks:140
+msgid "A borda e o espaço valem para as janelas novas; as abertas mudam ao reiniciar o i3 (Super+Shift+R)."
+msgstr "El borde y el espacio valen para las ventanas nuevas; las abiertas cambian al reiniciar i3 (Super+Shift+R)."
+
+#: usr/bin/voidbr-i3-tweaks:194
+#, python-format
+msgid "o bloco bar { } não está no %s."
+msgstr "el bloque bar { } no está en %s."
+
+#: usr/bin/voidbr-i3-tweaks:211
+#, python-format
+msgid "%s não existe (use o Padrão VoidBR)."
+msgstr "%s no existe (use el predeterminado de VoidBR)."
+
+#: usr/bin/voidbr-i3-tweaks:251
+#, python-format
+msgid "%s não encontrado (pacote i3)."
+msgstr "%s no encontrado (paquete i3)."

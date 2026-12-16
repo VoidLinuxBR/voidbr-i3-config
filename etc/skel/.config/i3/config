@@ -13,13 +13,11 @@ font pango:DejaVu Sans Mono 10
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec --no-startup-id nm-applet
-exec --no-startup-id nitrogen --restore
 exec --no-startup-id volumeicon
-exec --no-startup-id setxkbmap -layout br -variant abnt2
-exec --no-startup-id feh --bg-scale /usr/share/backgrounds/voidbr/Copilot_20260303_024127.avif
-
-# Ajuste conforme seu monitor
-exec --no-startup-id xrandr --output Virtual-1 --mode 1366x768
+# teclado do sistema (/etc/rc.conf), o mesmo do terminal e da tela de login
+exec --no-startup-id voidbr-session-keyboard -q x11
+# papel de parede e repetição do teclado do VoidBR i3 Tweaks (~/.config/voidbr/x11-tweaks.conf)
+exec --no-startup-id voidbr-x11-apply
 
 # =========================
 # Aparência
@@ -216,3 +214,12 @@ bar {
 
         tray_output primary
 }
+
+# =========================
+# VoidBR i3 Tweaks
+# =========================
+
+bindsym $mod+Shift+t exec --no-startup-id voidbr-i3-tweaks
+
+# ajustes do Tweaks (borda, espaço, foco, cor): valem por cima do que está acima
+include ~/.config/i3/voidbr-tweaks.conf
